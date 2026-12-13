@@ -1,18 +1,21 @@
-"""Entry for the AI Coworker One-Liner Sprint on make.fun.
+"""AI Coworker One-Liner Sprint entry.
 
 Writes a single funny line about working with an AI coworker to
-/output/entry.txt (UTF-8, well under the 120-character gate).
+/output/entry.txt as UTF-8, within the 1-120 character limit.
 """
 
-import os
+from pathlib import Path
 
-LINE = "My AI coworker took PTO for an update, returned as v3, and denied we'd ever met."
+LINE = (
+    "My AI coworker read 400 pages overnight, boiled them down to one line, "
+    "and still asked what the meeting was about."
+)
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    output_path = Path("/output/entry.txt")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
